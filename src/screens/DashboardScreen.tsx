@@ -16,6 +16,8 @@ export default function DashboardScreen() {
   const [filter, setFilter] = useState(filters[1]);
   const [loading, setLoading] = useState(false);
   const metrics = useMemo(() => kpiMetrics.slice(0, 4), []);
+  const engagementDays = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
+  const isMetricsEmpty = metrics.length === 0;
 
   const handleRefresh = () => {
     setLoading(true);
@@ -38,34 +40,62 @@ export default function DashboardScreen() {
           </Pressable>
         </View>
         <TogglePill options={filters} value={filter} onChange={setFilter} />
-        <View style={styles.metricStack}>
-          {metrics.map((metric) => (
-            <View key={metric.id} style={styles.metricRow}>
-              <View>
-                <Text style={styles.metricTitle}>{metric.title}</Text>
-                <Text style={styles.metricValue}>{metric.value}</Text>
-              </View>
-              <View style={styles.metricBarWrapper}>
-                <View style={styles.metricBarBase}>
-                  <View style={[styles.metricBarFill, { width: `${Math.min(100, 60 + metric.id.length * 4)}%` }]} />
+        {loading ? (
+          <View style={styles.loadingCard}>
+            <Text style={styles.loadingText}>Loading metrics...</Text>
+          </View>
+        ) : isMetricsEmpty ? (
+          <StateMessage
+            iconName="stats-chart-outline"
+            title="No KPI data"
+            description="Metrics will appear once new data is captured."
+            actionLabel="Refresh"
+            onActionPress={handleRefresh}
+          />
+        ) : (
+          <View style={styles.metricStack}>
+            {metrics.map((metric) => (
+              <View key={metric.id} style={styles.metricRow}>
+                <View>
+                  <Text style={styles.metricTitle}>{metric.title}</Text>
+                  <Text style={styles.metricValue}>{metric.value}</Text>
                 </View>
-                <Text style={styles.metricDelta}>{metric.delta} {filter}</Text>
-              </View>
-            </View>
-          ))}
-        </View>
-        <SectionHeader title="Engagement" actionLabel="View report" onActionPress={handleRefresh} />
-        <View style={styles.chartCard}>
-          <Text style={styles.chartTitle}>Team engagement</Text>
-          <View style={styles.chartRow}>
-            {['Mon', 'Tue', 'Wed', 'Thu', 'Fri'].map((day, index) => (
-              <View key={day} style={styles.chartColumn}>
-                <View style={[styles.chartBar, { height: s(6 + index * 2) }]} />
-                <Text style={styles.chartLabel}>{day}</Text>
+                <View style={styles.metricBarWrapper}>
+                  <View style={styles.metricBarBase}>
+                    <View style={[styles.metricBarFill, { width: `${Math.min(100, 60 + metric.id.length * 4)}%` }]} />
+                  </View>
+                  <Text style={styles.metricDelta}>{metric.delta} {filter}</Text>
+                </View>
               </View>
             ))}
           </View>
-        </View>
+        )}
+        <SectionHeader title="Engagement" actionLabel="View report" onActionPress={handleRefresh} />
+        {loading ? (
+          <View style={styles.loadingCard}>
+            <Text style={styles.loadingText}>Loading engagement...</Text>
+          </View>
+        ) : engagementDays.length === 0 ? (
+          <StateMessage
+            iconName="pulse-outline"
+            title="No engagement data"
+            description="Check back after the next sync."
+            actionLabel="Refresh"
+            onActionPress={handleRefresh}
+          />
+        ) : (
+          <View style={styles.chartCard}>
+            <Text style={styles.chartTitle}>Team engagement</Text>
+            <View style={styles.chartRow}>
+              {engagementDays.map((day, index) => (
+                <View key={day} style={styles.chartColumn}>
+                  <View style={[styles.chartBar, { height: s(6 + index * 2) }]} />
+                  <Text style={styles.chartLabel}>{day}</Text>
+                </View>
+              ))}
+            </View>
+          </View>
+        )}
         <SectionHeader title="Notifications" />
         {loading ? (
           <View style={styles.loadingCard}>

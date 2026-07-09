@@ -5,7 +5,6 @@ export const kpiMetrics: KpiMetric[] = [
   { id: 'k2', title: 'Revenue', value: '$94.2k', delta: '+12.4%', trend: 'up' },
   { id: 'k3', title: 'Projects', value: '312', delta: '+2.1%', trend: 'up' },
   { id: 'k4', title: 'Engagement', value: '78%', delta: '-1.8%', trend: 'down' },
-  { id: 'k5', title: 'Uptime', value: '99.98%', delta: '0.0%', trend: 'neutral' },
 ];
 
 export const activities: ActivityItem[] = [

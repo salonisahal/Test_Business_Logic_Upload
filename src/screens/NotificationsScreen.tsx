@@ -65,6 +65,7 @@ export default function NotificationsScreen() {
         ListHeaderComponent={
           <View style={styles.header}>
             <Text style={styles.title}>Notification Center</Text>
+            <Text style={styles.subtitle}>Stay on top of product updates and account activity.</Text>
             <Pressable
               onPress={markAllRead}
               android_ripple={{ color: 'rgba(0,0,0,0.08)' }}
@@ -108,7 +109,7 @@ const styles = StyleSheet.create({
   },
   header: {
     gap: s(2),
-    marginBottom: s(2),
+    marginBottom: s(3),
   },
   title: {
     fontSize: s(6),
@@ -117,6 +118,14 @@ const styles = StyleSheet.create({
     letterSpacing: -0.5,
     color: colors.textPrimary,
     fontFamily: 'Inter-Bold',
+  },
+  subtitle: {
+    fontSize: s(3),
+    lineHeight: s(3) * 1.4,
+    fontWeight: '400',
+    color: colors.textSecondary,
+    letterSpacing: 0.2,
+    fontFamily: 'Inter-Regular',
   },
   markAll: {
     alignSelf: 'flex-start',
@@ -144,6 +153,7 @@ const styles = StyleSheet.create({
   cardHeader: {
     flexDirection: 'row',
     justifyContent: 'space-between',
+    alignItems: 'flex-start',
   },
   titleRow: {
     flexDirection: 'row',
@@ -162,7 +172,7 @@ const styles = StyleSheet.create({
     fontSize: s(3),
     lineHeight: s(3) * 1.4,
     fontWeight: '500',
-    color: colors.textDisabled,
+    color: colors.textSecondary,
     letterSpacing: 0.2,
     fontFamily: 'Inter-Medium',
   },

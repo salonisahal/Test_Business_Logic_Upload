@@ -74,26 +74,26 @@ export default function LoginScreen() {
           >
             <Text style={styles.linkText}>Forgot password?</Text>
           </Pressable>
-        </View>
-        <View style={styles.socialSection}>
-          <Text style={styles.socialTitle}>Or continue with</Text>
-          <View style={styles.socialRow}>
-            <Pressable
-              onPress={() => setError('Apple sign-in placeholder')}
-              android_ripple={{ color: 'rgba(0,0,0,0.08)' }}
-              style={({ pressed }) => [styles.socialButton, pressed && Platform.OS === 'ios' && { opacity: 0.7 }]}
-            >
-              <Ionicons name="logo-apple" size={20} color={colors.textPrimary} />
-              <Text style={styles.socialText}>Apple</Text>
-            </Pressable>
-            <Pressable
-              onPress={() => setError('Google sign-in placeholder')}
-              android_ripple={{ color: 'rgba(0,0,0,0.08)' }}
-              style={({ pressed }) => [styles.socialButton, pressed && Platform.OS === 'ios' && { opacity: 0.7 }]}
-            >
-              <Ionicons name="logo-google" size={20} color={colors.textPrimary} />
-              <Text style={styles.socialText}>Google</Text>
-            </Pressable>
+          <View style={styles.socialSection}>
+            <Text style={styles.socialTitle}>Or continue with</Text>
+            <View style={styles.socialRow}>
+              <Pressable
+                onPress={() => setError('Apple sign-in placeholder')}
+                android_ripple={{ color: 'rgba(0,0,0,0.08)' }}
+                style={({ pressed }) => [styles.socialButton, pressed && Platform.OS === 'ios' && { opacity: 0.7 }]}
+              >
+                <Ionicons name="logo-apple" size={20} color={colors.textPrimary} />
+                <Text style={styles.socialText}>Apple</Text>
+              </Pressable>
+              <Pressable
+                onPress={() => setError('Google sign-in placeholder')}
+                android_ripple={{ color: 'rgba(0,0,0,0.08)' }}
+                style={({ pressed }) => [styles.socialButton, pressed && Platform.OS === 'ios' && { opacity: 0.7 }]}
+              >
+                <Ionicons name="logo-google" size={20} color={colors.textPrimary} />
+                <Text style={styles.socialText}>Google</Text>
+              </Pressable>
+            </View>
           </View>
         </View>
       </KeyboardAvoidingView>
