@@ -12,7 +12,7 @@
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "com.generated.testipabussinesslogic",
-      "buildNumber": "2"
+      "buildNumber": "3"
     },
     "android": {
       "package": "com.generated.testipabussinesslogic",
